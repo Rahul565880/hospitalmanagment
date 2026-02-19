@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HMS - Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/script.js"></script>
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="admin.html" aria-label="Admin dashboard">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Admin Dashboard</span>
+      </a>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="themeToggle" type="button">Toggle theme</button>
+        <button class="btn" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="who">
+          <strong id="whoName">Admin</strong>
+          <span class="muted" id="whoMeta">Role: Admin</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Admin navigation">
+        <a href="#overview" class="active" data-nav="overview">Overview</a>
+        <a href="#doctors" data-nav="doctors">Doctors</a>
+        <a href="#patients" data-nav="patients">Patients</a>
+        <a href="#appointments" data-nav="appointments">Appointments</a>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <div id="adminMsg" class="error" style="display:none"></div>
+      <div id="adminOk" class="success" style="display:none"></div>
+
+      <section class="panel section active" id="sec-overview" data-section="overview">
+        <h3>Dashboard statistics</h3>
+        <div class="cards">
+          <div class="stat">
+            <div class="k">Total Doctors</div>
+            <div class="v" id="statDoctors">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Total Patients</div>
+            <div class="v" id="statPatients">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Total Appointments</div>
+            <div class="v" id="statAppointments">0</div>
+          </div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="muted" style="font-size:13px; line-height:1.5">
+          Admin can create doctor accounts, monitor appointments, and manage users.
+        </div>
+      </section>
+
+      <section class="panel section" id="sec-doctors" data-section="doctors">
+        <div class="row">
+          <h3 style="margin:0">Manage doctors</h3>
+          <span class="spacer"></span>
+          <span class="pill">Create &amp; remove</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <form id="adminAddDoctorForm" novalidate>
+          <div class="grid-3">
+            <div class="field">
+              <label for="docName">Doctor name</label>
+              <input id="docName" type="text" placeholder="e.g. Dr. Mehta" required />
+            </div>
+            <div class="field">
+              <label for="docSpecialization">Specialization</label>
+              <input id="docSpecialization" type="text" placeholder="e.g. Dermatology" required />
+            </div>
+            <div class="field">
+              <label for="docFee">Consultation fee</label>
+              <input id="docFee" type="number" min="0" step="1" placeholder="e.g. 700" required />
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:12px">
+            <div class="field">
+              <label for="docUsername">Username</label>
+              <input id="docUsername" type="text" placeholder="e.g. drmehta" required />
+            </div>
+            <div class="field">
+              <label for="docEmail">Email</label>
+              <input id="docEmail" type="email" placeholder="e.g. drmehta@hospital.com" required />
+            </div>
+            <div class="field">
+              <label for="docPassword">Temporary password</label>
+              <input id="docPassword" type="password" placeholder="Min 6 characters" required />
+            </div>
+          </div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Add doctor</button>
+            <span class="muted" style="font-size:13px">Doctors can login using the created credentials.</span>
+          </div>
+        </form>
+
+        <div style="height:16px"></div>
+        <div class="row">
+          <div class="field" style="min-width:260px">
+            <label for="adminDoctorSearch">Search (name/specialization)</label>
+            <input id="adminDoctorSearch" type="text" placeholder="e.g. cardiology" />
+          </div>
+          <span class="spacer"></span>
+          <span class="muted" id="doctorCountLabel">0 doctors</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Doctors table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Specialization</th>
+              <th>Fee</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="doctorsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel section" id="sec-patients" data-section="patients">
+        <div class="row">
+          <h3 style="margin:0">Patients</h3>
+          <span class="spacer"></span>
+          <span class="pill">Registered users</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="row">
+          <div class="field" style="min-width:260px">
+            <label for="adminPatientSearch">Search (name/username)</label>
+            <input id="adminPatientSearch" type="text" placeholder="e.g. rahul" />
+          </div>
+          <span class="spacer"></span>
+          <span class="muted" id="patientCountLabel">0 patients</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Patients table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel section" id="sec-appointments" data-section="appointments">
+        <div class="row">
+          <h3 style="margin:0">Appointments</h3>
+          <span class="spacer"></span>
+          <span class="pill">All bookings</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="row">
+          <div class="field" style="min-width:260px">
+            <label for="adminApptDate">Filter by date</label>
+            <input id="adminApptDate" type="date" />
+          </div>
+          <div class="field" style="min-width:260px">
+            <label for="adminApptStatus">Status</label>
+            <select id="adminApptStatus">
+              <option value="all">All</option>
+              <option value="Booked">Booked</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn" id="adminClearApptFilters" type="button">Clear</button>
+        </div>
+
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Appointments table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date &amp; time</th>
+              <th>Status</th>
+              <th>Diagnosis</th>
+              <th>Prescription</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminAppointmentsTableBody"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

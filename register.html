@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Management System - Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/script.js"></script>
+</head>
+<body data-page="register">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Advanced Hospital Management System</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn" href="index.html">Back to login</a>
+        <button class="btn btn-ghost" id="themeToggle" type="button">Toggle theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-wrap">
+    <section class="auth-hero">
+      <h1>Create your account.</h1>
+      <p>
+        Register as a <strong>Doctor</strong> or <strong>Patient</strong>. Your profile will be saved to LocalStorage
+        and can be used to login immediately.
+      </p>
+      <div style="height:14px"></div>
+      <div class="pill">
+        <span class="status">Validation</span>
+        <span class="muted">unique username + email, strong password, required fields.</span>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="card-title">
+        <h2>Registration</h2>
+        <span class="pill">Doctor / Patient</span>
+      </div>
+
+      <div id="regMsg" class="error" style="display:none"></div>
+      <div id="regOk" class="success" style="display:none"></div>
+
+      <form id="registerForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="regRole">Register as</label>
+          <select id="regRole" required>
+            <option value="patient">Patient</option>
+            <option value="doctor">Doctor</option>
+          </select>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="regName">Full name</label>
+            <input id="regName" type="text" placeholder="e.g. Rahul Kumar" required />
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" placeholder="e.g. name@example.com" required />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="regUsername">Username</label>
+            <input id="regUsername" type="text" placeholder="e.g. rahul" required />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password" placeholder="Min 6 characters" required />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="regPassword2">Confirm password</label>
+            <input id="regPassword2" type="password" placeholder="Re-type password" required />
+          </div>
+          <div class="field">
+            <label for="regPhone">Phone (optional)</label>
+            <input id="regPhone" type="tel" placeholder="e.g. +91 98765 43210" />
+          </div>
+        </div>
+
+        <div id="doctorExtra" style="display:none; margin-top:12px">
+          <div class="grid-2">
+            <div class="field">
+              <label for="regSpecialization">Specialization</label>
+              <input id="regSpecialization" type="text" placeholder="e.g. Cardiology" />
+            </div>
+            <div class="field">
+              <label for="regFee">Consultation fee</label>
+              <input id="regFee" type="number" min="0" step="1" placeholder="e.g. 500" />
+            </div>
+          </div>
+          <div class="help" style="margin-top:6px">Only required if registering as Doctor.</div>
+        </div>
+
+        <div style="height:14px"></div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <span class="muted" style="font-size:13px">Already registered? <a href="index.html"><strong>Login</strong></a></span>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

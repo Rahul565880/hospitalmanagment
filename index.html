@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Management System - Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/script.js"></script>
+</head>
+<body data-page="login">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Advanced Hospital Management System</span>
+      </a>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="themeToggle" type="button">Toggle theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container auth-wrap">
+    <section class="auth-hero">
+      <h1>Secure, fast hospital workflows.</h1>
+      <p>
+        Role-based dashboards for Admin, Doctors, and Patients. Appointments, prescriptions, and billing are stored in
+        LocalStorage for a simple file-based database simulation.
+      </p>
+      <div style="height:14px"></div>
+      <div class="pill">
+        <span class="status">Default Admin</span>
+        <span class="muted">username:</span><strong>admin</strong>
+        <span class="muted">password:</span><strong>admin123</strong>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="card-title">
+        <h2>Login</h2>
+        <a class="pill" href="register.html">New user? Register</a>
+      </div>
+
+      <div id="loginMsg" class="error" style="display:none"></div>
+      <div id="loginOk" class="success" style="display:none"></div>
+
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="loginRole">Role</label>
+            <select id="loginRole" required>
+              <option value="admin">Admin</option>
+              <option value="doctor">Doctor</option>
+              <option value="patient">Patient</option>
+            </select>
+            <div class="help">Select the role you want to login as.</div>
+          </div>
+          <div class="field">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" type="text" placeholder="e.g. drsmith" required />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Your password" required />
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <button class="btn btn-primary" type="submit">Login</button>
+            <div class="help">Invalid credentials will be shown here.</div>
+          </div>
+        </div>
+      </form>
+
+      <div style="height:14px"></div>
+      <div class="muted" style="font-size:13px; line-height:1.5">
+        Tip: Patients and Doctors can register via the registration page. Admin can create doctors from the Admin dashboard too.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

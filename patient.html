@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HMS - Patient Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/script.js"></script>
+</head>
+<body data-page="patient">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="patient.html" aria-label="Patient dashboard">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Patient Dashboard</span>
+      </a>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="themeToggle" type="button">Toggle theme</button>
+        <button class="btn" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="who">
+          <strong id="whoName">Patient</strong>
+          <span class="muted" id="whoMeta">Role: Patient</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Patient navigation">
+        <a href="#book" class="active" data-nav="book">Book appointment</a>
+        <a href="#appointments" data-nav="appointments">My appointments</a>
+        <a href="#prescriptions" data-nav="prescriptions">Prescriptions</a>
+        <a href="#bills" data-nav="bills">Billing</a>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <div id="patientMsg" class="error" style="display:none"></div>
+      <div id="patientOk" class="success" style="display:none"></div>
+
+      <section class="panel section active" id="sec-book" data-section="book">
+        <div class="row">
+          <h3 style="margin:0">Available doctors</h3>
+          <span class="spacer"></span>
+          <span class="pill">Search &amp; book</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="row">
+          <div class="field" style="min-width:260px">
+            <label for="patientDoctorSearch">Search (name/specialization)</label>
+            <input id="patientDoctorSearch" type="text" placeholder="e.g. pediatrics" />
+          </div>
+          <span class="spacer"></span>
+          <span class="muted" id="availableDoctorCountLabel">0 doctors</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Available doctors table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Specialization</th>
+              <th>Fee</th>
+              <th class="actions">Action</th>
+            </tr>
+          </thead>
+          <tbody id="patientDoctorsTableBody"></tbody>
+        </table>
+
+        <div style="height:16px"></div>
+        <div class="panel" style="box-shadow:none">
+          <div class="row">
+            <h3 style="margin:0">Book appointment</h3>
+            <span class="spacer"></span>
+            <span class="muted" style="font-size:13px">Double-booking is prevented per doctor &amp; time.</span>
+          </div>
+          <div style="height:10px"></div>
+          <form id="patientBookForm" novalidate>
+            <div class="grid-2">
+              <div class="field">
+                <label for="bookDoctorSelect">Choose doctor</label>
+                <select id="bookDoctorSelect" required></select>
+              </div>
+              <div class="field">
+                <label for="bookDatetime">Date &amp; time</label>
+                <input id="bookDatetime" type="datetime-local" required />
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <button class="btn btn-primary" type="submit">Confirm booking</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel section" id="sec-appointments" data-section="appointments">
+        <div class="row">
+          <h3 style="margin:0">My appointments</h3>
+          <span class="spacer"></span>
+          <span class="pill">Track status</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="row">
+          <div class="field" style="min-width:260px">
+            <label for="patientApptDate">Filter by date</label>
+            <input id="patientApptDate" type="date" />
+          </div>
+          <div class="field" style="min-width:260px">
+            <label for="patientApptStatus">Status</label>
+            <select id="patientApptStatus">
+              <option value="all">All</option>
+              <option value="Booked">Booked</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn" id="patientClearApptFilters" type="button">Clear</button>
+        </div>
+
+        <div style="height:12px"></div>
+        <table class="table" aria-label="My appointments table">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Date &amp; time</th>
+              <th>Status</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientAppointmentsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel section" id="sec-prescriptions" data-section="prescriptions">
+        <div class="row">
+          <h3 style="margin:0">Prescriptions</h3>
+          <span class="spacer"></span>
+          <span class="pill">After completion</span>
+        </div>
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Prescriptions table">
+          <thead>
+            <tr>
+              <th>Date &amp; time</th>
+              <th>Doctor</th>
+              <th>Diagnosis</th>
+              <th>Prescription</th>
+            </tr>
+          </thead>
+          <tbody id="patientPrescriptionsTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel section" id="sec-bills" data-section="bills">
+        <div class="row">
+          <h3 style="margin:0">Billing details</h3>
+          <span class="spacer"></span>
+          <span class="pill">Bill history</span>
+        </div>
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Bills table">
+          <thead>
+            <tr>
+              <th>Date &amp; time</th>
+              <th>Doctor</th>
+              <th>Consultation fee</th>
+              <th>Medicine</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="patientBillsTableBody"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

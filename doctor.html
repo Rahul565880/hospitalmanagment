@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HMS - Doctor Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/script.js"></script>
+</head>
+<body data-page="doctor">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="doctor.html" aria-label="Doctor dashboard">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Doctor Dashboard</span>
+      </a>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="themeToggle" type="button">Toggle theme</button>
+        <button class="btn" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="who">
+          <strong id="whoName">Doctor</strong>
+          <span class="muted" id="whoMeta">Role: Doctor</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Doctor navigation">
+        <a href="#appointments" class="active" data-nav="appointments">Appointments</a>
+        <a href="#history" data-nav="history">Patient history</a>
+      </nav>
+    </aside>
+
+    <section class="content">
+      <div id="doctorMsg" class="error" style="display:none"></div>
+      <div id="doctorOk" class="success" style="display:none"></div>
+
+      <section class="panel section active" id="sec-appointments" data-section="appointments">
+        <div class="row">
+          <h3 style="margin:0">Assigned appointments</h3>
+          <span class="spacer"></span>
+          <span class="pill">Add diagnosis &amp; prescription</span>
+        </div>
+        <div style="height:12px"></div>
+
+        <div class="row">
+          <div class="field" style="min-width:260px">
+            <label for="doctorApptDate">Filter by date</label>
+            <input id="doctorApptDate" type="date" />
+          </div>
+          <div class="field" style="min-width:260px">
+            <label for="doctorApptStatus">Status</label>
+            <select id="doctorApptStatus">
+              <option value="all">All</option>
+              <option value="Booked">Booked</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn" id="doctorClearApptFilters" type="button">Clear</button>
+        </div>
+
+        <div style="height:14px"></div>
+        <div id="doctorAppointmentsList"></div>
+      </section>
+
+      <section class="panel section" id="sec-history" data-section="history">
+        <div class="row">
+          <h3 style="margin:0">Patient history</h3>
+          <span class="spacer"></span>
+          <span class="pill">View past visits</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="row">
+          <div class="field" style="min-width:320px">
+            <label for="historyPatientSelect">Select a patient</label>
+            <select id="historyPatientSelect"></select>
+          </div>
+          <span class="spacer"></span>
+          <span class="muted" id="historyCountLabel">0 records</span>
+        </div>
+
+        <div style="height:12px"></div>
+        <table class="table" aria-label="Patient history table">
+          <thead>
+            <tr>
+              <th>Date &amp; time</th>
+              <th>Status</th>
+              <th>Diagnosis</th>
+              <th>Prescription</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
